@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WCS — Compliance Dashboard (Demo)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wurtemberg Compliance Suite (WCS) — DORA & NIS2 evidence with zero duplication. Demo preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f8fafc;--panel:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--blue:#2563eb;--blue2:#1e40af;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--card:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(135deg,#f8fafc,#eef2ff 60%,#eef2ff);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#f97316);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+  .muted{color:var(--muted)}
+  .badge{font-size:12px;color:#64748b;border:1px solid #dbeafe;border-radius:6px;padding:4px 8px;background:#eff6ff}
+  .ribbon{font-size:12px;color:#64748b}
+  h1{margin:16px 0 6px 0;font-size:28px}
+  .sub{margin:0 0 8px 0;color:var(--muted)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,.06)}
+  .hero{padding:18px}
+  .grid{display:grid;gap:12px}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .kpi{font-size:26px;font-weight:700}
+  .k-green{color:#065f46}
+  .k-amber{color:#92400e}
+  .k-red{color:#7f1d1d}
+  .k-blue{color:#1e3a8a}
+  .bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+  .bar>span{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#10b981)}
+  .pill{display:inline-flex;gap:6px;align-items:center;border:1px solid #bfdbfe;border-radius:999px;padding:6px 10px;background:#eff6ff;color:#1e3a8a;font-weight:600}
+  .flex{display:flex;gap:12px;align-items:center}
+  .between{justify-content:space-between}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{appearance:none;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:10px 14px;font-weight:600;text-decoration:none;color:#0f172a}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn.disabled{opacity:.5;cursor:not-allowed}
+  .pillset{display:flex;gap:8px;flex-wrap:wrap}
+  .section{padding:16px}
+  .note{font-size:13px;color:#334155}
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+  .foot{padding:18px;border-top:1px solid var(--line);color:#64748b;font-size:12px}
+  .disclaimer{font-size:12px;color:#64748b;margin-top:8px}
+  .ghostlink{color:#64748b;text-decoration:none;border-bottom:1px dotted #94a3b8;cursor:not-allowed}
+</style>
+</head>
+<body>
+  <div class="wrap top">
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <div style="font-weight:700">Wurtemberg Compliance Suite (WCS)</div>
+        <div class="ribbon">DEMO MODE — read-only</div>
+      </div>
+    </div>
+    <div class="pill">Read-only connectors • Tamper-evident exports • Partner-ready</div>
+  </div>
+
+  <main class="wrap" role="main" aria-label="WCS demo content">
+    <section class="panel hero">
+      <h1>DORA &amp; NIS2 evidence. <span style="color:#2563eb">Zero duplication.</span></h1>
+      <p class="sub">ISO&nbsp;27001 controls are re-used and cross-mapped to DORA and NIS2 — one control, many frameworks.</p>
+      <div class="cta">
+        <a class="btn primary" href="#" onclick="alert('Early Access form coming soon');return false;">Request Early Access</a>
+        <a class="btn" href="#" onclick="alert('Prototype clip coming soon');return false;">Preview the Prototype</a>
+      </div>
+    </section>
+
+    <section class="panel section">
+      <div class="flex between">
+        <div>
+          <div style="font-size:18px;font-weight:700">Compliance Dashboard</div>
+          <div class="muted">Real-time DORA + NIS2 + ISO view (demo data)</div>
+        </div>
+        <div class="pillset">
+          <span class="badge">All Frameworks</span>
+          <span class="badge">DORA</span>
+          <span class="badge">NIS2</span>
+        </div>
+      </div>
+
+      <div class="grid cards" style="margin-top:14px">
+        <div class="card">
+          <div class="muted">Overall Compliance</div>
+          <div class="kpi k-blue" id="kpiRate">82.3%</div>
+          <div class="bar" aria-label="compliance bar"><span id="barFill" style="width:82.3%"></span></div>
+        </div>
+        <div class="card">
+          <div class="muted">Compliant (PASS)</div>
+          <div class="kpi k-green" id="kpiPass">96</div>
+        </div>
+        <div class="card">
+          <div class="muted">Gaps (PARTIAL/FAIL)</div>
+          <div class="kpi k-amber" id="kpiGaps">21</div>
+        </div>
+        <div class="card">
+          <div class="muted">Controls (total)</div>
+          <div class="kpi" id="kpiControls">148</div>
+        </div>
+      </div>
+
+      <div class="panel section" style="margin-top:14px">
+        <div style="font-weight:700;margin-bottom:8px">Framework breakdown</div>
+        <div class="info">
+          <div class="card">
+            <div class="flex between"><div><b>DORA</b></div><div class="badge">Articles mapped</div></div>
+            <div class="muted">Controls mapped to DORA: <b id="kpiDora">112</b></div>
+            <div class="note">Incident, TLPT, TPRM, ICT ops</div>
+          </div>
+          <div class="card">
+            <div class="flex between"><div><b>NIS2</b></div><div class="badge">Annex mappings</div></div>
+            <div class="muted">Controls mapped to NIS2: <b id="kpiNis2">104</b></div>
+            <div class="note">Identity, logging, supply-chain, crypto</div>
+          </div>
+          <div class="card">
+            <div class="flex between"><div><b>Shared</b></div><div class="badge">No duplication</div></div>
+            <div class="muted">Overlap across frameworks: <b id="kpiShared">73</b></div>
+            <div class="note">ISO→DORA/NIS2 auto cross-mapped</div>
+          </div>
+        </div>
+        <p class="disclaimer">Demo data only. Evidence is normalized from connectors and re-used across frameworks to prevent duplicate testing.</p>
+      </div>
+    </section>
+
+    <section class="panel section">
+      <div style="font-weight:700;margin-bottom:8px">For partners</div>
+      <p class="muted">Launch <b>Compliance-as-a-Service</b> without extra headcount. White-label / co-brand, enablement kit, and seamless integration with the tools your clients already use.</p>
+      <div class="cta" style="margin-top:8px">
+        <a class="btn primary" href="#" onclick="alert('Early Access form coming soon');return false;">Apply for Early Access</a>
+        <a class="btn disabled" href="#" onclick="return false;" title="Demo mode — links disabled">View Controls</a>
+        <a class="btn disabled" href="#" onclick="return false;" title="Demo mode — links disabled">Evidence Vault</a>
+        <a class="btn disabled" href="#" onclick="return false;" title="Demo mode — links disabled">Reports</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      © 2025 Wurtemberg Compliance Suite — Pre-launch demo. Contact: <span class="ghostlink" title="Use temporary inbox until domain is live">wcs.partners@gmail.com</span>
+    </footer>
+  </main>
+
+<script>
+  // Simple “alive” animation of the KPIs without any backend
+  const n = (min,max)=>Math.round((Math.random()*(max-min)+min)*10)/10;
+  setInterval(()=>{
+    const rate = n(79, 86);
+    document.getElementById('kpiRate').textContent = rate + '%';
+    document.getElementById('barFill').style.width = rate + '%';
+    document.getElementById('kpiPass').textContent = Math.round(rate*1.2);
+    document.getElementById('kpiGaps').textContent = Math.max(12, 180-Math.round(rate*1.9));
+  }, 3000);
+</script>
+</body>
+</html>
